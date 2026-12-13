@@ -644,8 +644,10 @@ LABEL="not_Nvidia"
 ATTR{idVendor}!="2833", GOTO="not_Oculus"
 #   Oculus Go
 ATTR{idProduct}=="0083", GOTO="user"
-#   Oculus Quest
-ATTR{idProduct}=="0183", GOTO="user"
+#   Oculus Quest (0081=bootloader, 0086=recovery, 0137=charge, 0182=mtp, 0183=adb/mtp)
+ATTR{idProduct}=="0081", GOTO="adbfast"
+ATTR{idProduct}=="0086", GOTO="adb"
+ATTR{idProduct}=="0183", GOTO="adbmtp"
 #   Oculus Quest 2, Quest 3
 ATTR{idProduct}=="0186", GOTO="user"
 GOTO="android_usb_rules_end"
